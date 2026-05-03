@@ -1,16 +1,56 @@
-# React + Vite
+# Hanama 花間 — Seasonal Florist UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+以季節為主題的線上花店前端設計稿，使用 React 19 + Vite 8 建置。
 
-Currently, two official plugins are available:
+## 技術棧
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + **Vite 8**
+- **@vitejs/plugin-react**（Babel transform）
+- 純 CSS 自訂樣式（`styles.css`），以 `oklch` 色彩空間實現動態主色調
 
-## React Compiler
+## 專案結構
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+flower-claude-design/
+├── src/
+│   ├── main.jsx          # 入口，掛載 <App/>
+│   ├── App.jsx           # 主元件：Nav、Hero、商品列表、購物車
+│   ├── data.jsx          # 商品資料（PRODUCTS、CATEGORIES、SORTS）
+│   ├── tweaks-panel.jsx  # 浮動調色面板（TweaksPanel、useTweaks 等）
+│   ├── styles.css        # 全站樣式
+│   └── index.css         # Vite 預設重置樣式
+├── Hanama.html           # 原始靜態版（HTML + Babel CDN）
+├── Hanama-print.html     # 列印版
+└── index.html            # Vite 入口 HTML
+```
 
-## Expanding the ESLint configuration
+## 本地開發
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+開啟 `http://localhost:5173` 即可查看。
+
+## 可用指令
+
+| 指令 | 說明 |
+|---|---|
+| `npm run dev` | 啟動開發伺服器（HMR） |
+| `npm run build` | 打包至 `dist/` |
+| `npm run preview` | 預覽 production 打包結果 |
+| `npm run lint` | 執行 ESLint 檢查 |
+
+## Tweaks Panel
+
+點擊右下角浮動面板可即時調整主色相（Hue），內建六種色票：
+
+| 色票 | Hue |
+|---|---|
+| 玫瑰粉 | 12 |
+| 茶玫瑰 | 30 |
+| 杏色 | 60 |
+| 青苔綠 | 140 |
+| 霧霾藍 | 240 |
+| 薰衣草 | 290 |
